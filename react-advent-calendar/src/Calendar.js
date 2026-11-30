@@ -1,5 +1,6 @@
 import React, { useRef, useEffect } from "react";
 import "./App.css";
+import { UNLOCK_ALL_DAYS } from "./config";
 
 const dayBackgrounds = {
   20: `${process.env.PUBLIC_URL}/images/day2.png`,
@@ -131,7 +132,7 @@ export default function Calendar({
         const isSelected = selectedDay === dayNumber;
         const challenge = challenges[i];
         const bgImage = dayBackgrounds[dayNumber];
-        const isFuture = dayNumber > currentDay;
+        const isFuture = !UNLOCK_ALL_DAYS && dayNumber > currentDay;
 
         return (
           <div

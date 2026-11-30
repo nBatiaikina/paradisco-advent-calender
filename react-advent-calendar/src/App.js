@@ -11,6 +11,8 @@ import {
 } from "firebase/database";
 import Calendar from "./Calendar";
 import TeamInputResults from "./TeamInputResults";
+import { UNLOCK_ALL_DAYS } from "./config";
+
 const superKloss = `${process.env.PUBLIC_URL}/images/Superkloss.svg`;
 
 function App() {
@@ -19,7 +21,7 @@ function App() {
   const [number, setNumber] = useState("");
   const today = new Date();
   const isDecember = today.getMonth() === 11;
-  const initialDay = isDecember ? today.getDate() : 0;
+  const initialDay = isDecember ? today.getDate() : UNLOCK_ALL_DAYS ? 1 : 0;
   const [selectedDay, setSelectedDay] = useState(initialDay);
 
   useEffect(() => {
@@ -109,7 +111,7 @@ function App() {
           onSelectDay={setSelectedDay}
           challenges={challenges}
         />
-        {isDecember ? (
+        {isDecember || UNLOCK_ALL_DAYS ? (
           <TeamInputResults
             name={name}
             setName={setName}
