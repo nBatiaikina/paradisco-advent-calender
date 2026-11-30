@@ -1,17 +1,17 @@
 {
   "files": {
-    "main.css": "/static/css/main.5de683ac.css",
-    "main.js": "/static/js/main.3e6961dc.js",
+    "main.css": "/static/css/main.a54f7558.css",
+    "main.js": "/static/js/main.3d37576c.js",
     "static/js/453.ff8c77b0.chunk.js": "/static/js/453.ff8c77b0.chunk.js",
     "static/media/SFCollegiateSolid.ttf": "/static/media/SFCollegiateSolid.6f5bd3f2ff36550c0d09.ttf",
     "static/media/SFCollegiateSolid-Bold.ttf": "/static/media/SFCollegiateSolid-Bold.213d7b13a25e2f004579.ttf",
     "index.html": "/index.html",
-    "main.5de683ac.css.map": "/static/css/main.5de683ac.css.map",
-    "main.3e6961dc.js.map": "/static/js/main.3e6961dc.js.map",
+    "main.a54f7558.css.map": "/static/css/main.a54f7558.css.map",
+    "main.3d37576c.js.map": "/static/js/main.3d37576c.js.map",
     "453.ff8c77b0.chunk.js.map": "/static/js/453.ff8c77b0.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.5de683ac.css",
-    "static/js/main.3e6961dc.js"
+    "static/css/main.a54f7558.css",
+    "static/js/main.3d37576c.js"
   ]
 }
