@@ -43,7 +43,7 @@ export default function TeamInputResults({
     <div className="team-input-results">
       <div className="input-and-bar-block">
         <div className="progress-block">
-          {fulfilled && selectedDay !== 18 && (
+          {fulfilled && selectedDay !== 16 && (
             <div className="congrats-overlay">
               <img
                 src={superKloss}
@@ -63,7 +63,7 @@ export default function TeamInputResults({
             </div>
           )}
 
-          {fulfilled && selectedDay === 18 && (
+          {fulfilled && selectedDay === 16 && (
             <div className="congrats-overlay party-overlay">
               <img src={tree} alt="Congratulations" className="congrats-img" />
               <div className="congrats-text">Enjoy the party!</div>
