@@ -528,6 +528,11 @@ p {
   padding: 60px 16px 20px;
   height: auto;
 }
+.calendar-description-highlight {
+  color: #ff823a;
+  font-size: 20px;
+  line-height: 30px;
+}
 @media only screen and (max-width: 1224px) {
   .calendar {
     grid-template-columns: repeat(5, minmax(80px, 1fr));

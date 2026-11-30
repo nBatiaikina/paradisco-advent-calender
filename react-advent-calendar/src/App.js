@@ -153,7 +153,7 @@ function App() {
                 day: selectedDay,
                 task: challenges[selectedDay - 1]?.label ?? null,
               };
-              push(ref(db, ENTRIES_PATH), entry); 
+              push(ref(db, ENTRIES_PATH), entry);
             }}
             selectedDay={selectedDay}
           />
@@ -165,9 +165,13 @@ function App() {
               className="calendar-description-img"
             />
             <p>
-              The Advent Calendar is only active in December.
+              <span className="calendar-description-highlight">
+                Warm up, team!
+              </span>
               <br />
-              Come back then to join the daily challenges and log your results!
+              Something's hiding behind each door.
+              <br />
+              Ready to see what we can do together?
             </p>
           </div>
         )}
