@@ -74,7 +74,9 @@ p {
   box-sizing: border-box;
   max-width: 100vw;
   grid-auto-flow: dense;
-  overflow-x: hidden;
+  /* clip, not hidden: hidden makes the calendar scrollable, and selecting a
+     day could then scroll it a few px and hide the top row's border */
+  overflow-x: clip;
   position: relative;
 }
 
@@ -83,7 +85,7 @@ p {
   display: grid;
   grid-template-rows: 1fr auto;
   font-family: "SFCollegiateSolid", Arial, sans-serif;
-  font-size: 40px;
+  font-size: 35pt;
   line-height: 40px;
   color: #fff;
   cursor: pointer;
@@ -95,33 +97,100 @@ p {
   user-select: none;
   outline: none;
   z-index: 1;
-  border: 1px dashed #fff;
-  opacity: 0.5;
+  /* How see-through the square is (color, picture and border).
+     The day number has its own opacity in .calendar-date. */
+  --tile-opacity: 0.4;
+}
+/* The square's color and dashed border, faded together on their own so the
+   number is not affected.
+   Each shared edge is drawn by only one tile, so lines never double up.
+   Calendar.js works out which part of each side a tile draws:
+   - top and left: drawn, unless a bright neighbour (selected day or today)
+     draws that line (day--no-top, day--no-left)
+   - right and bottom: drawn only where no neighbour draws it
+     (day--edge-right, day--edge-bottom)
+   Bright tiles draw all four sides, so their whole border is bright. */
+.day::before {
+  /* Border settings */
+  --line: 2px; /* thickness */
+  --dash: 12px; /* dash length */
+  --space: 6px; /* gap between dashes */
+  --line-color: rgba(255, 255, 255, 0.6);
+
+  --dashes-across: repeating-linear-gradient(
+    to right,
+    var(--line-color) 0 var(--dash),
+    transparent var(--dash) calc(var(--dash) + var(--space))
+  );
+  --dashes-down: repeating-linear-gradient(
+    to bottom,
+    var(--line-color) 0 var(--dash),
+    transparent var(--dash) calc(var(--dash) + var(--space))
+  );
+
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    var(--edge-top, var(--dashes-across)) left var(--edge-top-start, 0px) top 0 /
+      var(--edge-top-length, 100%) var(--line) no-repeat,
+    var(--edge-left, var(--dashes-down)) left 0 top var(--edge-left-start, 0px) /
+      var(--line) var(--edge-left-length, 100%) no-repeat,
+    var(--edge-right, none) right 0 top var(--edge-right-start, 0px) /
+      var(--line) var(--edge-right-length, 100%) no-repeat,
+    var(--edge-bottom, none) left var(--edge-bottom-start, 0px) bottom 0 /
+      var(--edge-bottom-length, 100%) var(--line) no-repeat,
+    var(--tile-bg, transparent);
+  opacity: var(--tile-opacity);
+  pointer-events: none;
+}
+.day.selected::before,
+.day--today::before {
+  --line-color: #fff;
+}
+.day--no-top::before {
+  --edge-top: none;
+}
+.day--no-left::before {
+  --edge-left: none;
+}
+.day--edge-right::before {
+  --edge-right: var(--dashes-down);
+}
+.day--edge-bottom::before {
+  --edge-bottom: var(--dashes-across);
+}
+.day-image {
+  opacity: calc(var(--tile-opacity) * var(--image-opacity, 1));
 }
 .day.selected,
 .day.active {
-  background: #1576ff;
   color: #fff;
   z-index: 2;
-  opacity: 1;
+  --tile-opacity: 1;
 }
 .day.selected {
   grid-row: span 2 !important;
   grid-column: span 2 !important;
   z-index: 10;
-  opacity: 1;
+  --tile-opacity: 1;
   transition: width 0.2s, height 0.2s;
 }
 .day:hover {
   color: #fff;
-  opacity: 0.6;
+  --tile-opacity: 0.6;
 }
 .day.selected:hover {
-  opacity: 1;
+  --tile-opacity: 1;
+}
+/* Today's tile is bright, in its full color, even when not selected */
+.day--today,
+.day--today:hover {
+  --tile-opacity: 1;
 }
 /* Day size modifiers */
 .day--large {
-  font-size: 60px;
+  font-size: 35pt;
   grid-row: span 2;
   grid-column: span 2;
 }
@@ -135,26 +204,29 @@ p {
   grid-row: span 1;
   grid-column: span 1;
 }
+/* Locked days fade as a whole, number included, so they look unavailable */
 .day--disabled {
   opacity: 0.25;
+  --tile-opacity: 1;
 }
 
 /* ====== CALENDAR DATE & CHALLENGE ====== */
 .calendar-date {
-  grid-row: 2 / 3;
   align-self: end;
   justify-self: end;
-  padding: 15px;
-  height: 60px;
+  padding: 0 5px;
+  /* height: 60px; */
   box-sizing: border-box;
   z-index: 3;
+  opacity: 0.2; /* day number opacity*/
 }
 .day.selected .calendar-date {
-  opacity: 0.6;
-  font-size: 62px;
+  opacity: 0.3;
+  font-size: 85pt;
+  padding: 15px 5px;
 }
 .challenge-text {
-  font-size: 22px;
+  font-size: 18px;
   line-height: 30px;
   font-family: "Montserrat", Arial, sans-serif;
   padding: 0 12px;
@@ -167,6 +239,16 @@ p {
   justify-content: center;
   text-align: center;
   box-sizing: border-box;
+  font-weight: 700;
+}
+.challenge-text_container {
+  display: flex;
+  flex-direction: column;
+}
+.challenge-amount {
+  margin: 5px;
+  font-size: 28px;
+  font-weight: 800;
 }
 
 /* ====== FLEX LAYOUT FOR CALENDAR & RESULTS ====== */
@@ -179,7 +261,7 @@ p {
   max-width: 100%;
   margin: 0;
   box-sizing: border-box;
-  overflow-x: hidden;
+  overflow-x: clip; /* clip, not hidden: see .calendar */
   position: relative;
 }
 @media (max-width: 876px) {
@@ -498,6 +580,17 @@ p {
   p {
     font-size: 16px;
     padding-top: 10px;
+  }
+
+  /* Tiles are narrow here, so the day numbers stay closer to the old size */
+  .day {
+    font-size: 45pt;
+  }
+  .day--large {
+    font-size: 50pt;
+  }
+  .day.selected .calendar-date {
+    font-size: 50t;
   }
 }
 
