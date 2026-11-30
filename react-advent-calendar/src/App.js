@@ -11,7 +11,7 @@ import {
 } from "firebase/database";
 import Calendar from "./Calendar";
 import TeamInputResults from "./TeamInputResults";
-import { UNLOCK_ALL_DAYS } from "./config";
+import { UNLOCK_ALL_DAYS, ENTRIES_PATH } from "./config";
 
 const superKloss = `${process.env.PUBLIC_URL}/images/Superkloss.svg`;
 
@@ -27,7 +27,7 @@ function App() {
   useEffect(() => {
     if (!selectedDay) return;
 
-    const entriesRef = ref(db, "entries");
+    const entriesRef = ref(db, ENTRIES_PATH);
     const dayQuery = query(
       entriesRef,
       orderByChild("day"),
@@ -120,8 +120,13 @@ function App() {
             entries={entries.filter((e) => e.day === selectedDay)}
             target={challenges[selectedDay - 1]?.amount}
             onEntrySubmit={({ name, number }) => {
-              const entry = { name, number, day: selectedDay };
-              push(ref(db, "entries"), entry);
+              const entry = {
+                name,
+                number,
+                day: selectedDay,
+                task: challenges[selectedDay - 1]?.label ?? null,
+              };
+              push(ref(db, ENTRIES_PATH), entry); 
             }}
             selectedDay={selectedDay}
           />
