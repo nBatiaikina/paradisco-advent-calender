@@ -160,7 +160,7 @@ function openPart(from, to, covered) {
     : null;
 }
 
-// Bright tiles (the selected day and today) draw all four sides themselves at
+// The bright tile (the selected day) draws all four sides itself at
 // full brightness. Their neighbours leave out the part of their line that
 // touches a bright tile, so that line is only drawn once, by the bright tile.
 function findOpenEdges(tiles) {
@@ -168,8 +168,7 @@ function findOpenEdges(tiles) {
     .map((el, i) => el && {
       day: i + 1,
       r: el.getBoundingClientRect(),
-      bright:
-        el.classList.contains("selected") || el.classList.contains("day--today"),
+      bright: el.classList.contains("selected"),
     })
     .filter(Boolean);
   const near = (a, b) => Math.abs(a - b) < 2;
@@ -265,16 +264,16 @@ export default function Calendar({
         const bgImage = dayBackgrounds[dayNumber];
         const isFuture = !UNLOCK_ALL_DAYS && dayNumber > currentDay;
         // Colors follow the date, even when UNLOCK_ALL_DAYS opens every day:
-        // upcoming days have no color, today is bright, past days are soft.
+        // upcoming days have no color, past days (and today) are soft.
+        // Only the selected day is bright.
         const isUpcoming = dayNumber > currentDay;
-        const isToday = dayNumber === currentDay;
 
         return (
           <div
             ref={(el) => (dayRefs.current[i] = el)}
             className={`day${sizeClass ? " " + sizeClass : ""}${
               isSelected ? " selected" : ""
-            }${isToday ? " day--today" : ""}${
+            }${
               isFuture ? " day--disabled" : ""
             }${
               openEdges[dayNumber] && !openEdges[dayNumber].top
@@ -295,7 +294,7 @@ export default function Calendar({
               // Painted by .day::before in App.css, so the square can fade
               // without fading the day number.
               "--tile-bg":
-                isSelected || isToday
+                isSelected
                   ? dayColorsVibrant[dayNumber]
                   : isUpcoming
                     ? "transparent"

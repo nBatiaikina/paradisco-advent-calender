@@ -105,7 +105,7 @@ p {
    number is not affected.
    Each shared edge is drawn by only one tile, so lines never double up.
    Calendar.js works out which part of each side a tile draws:
-   - top and left: drawn, unless a bright neighbour (selected day or today)
+   - top and left: drawn, unless the bright neighbour (the selected day)
      draws that line (day--no-top, day--no-left)
    - right and bottom: drawn only where no neighbour draws it
      (day--edge-right, day--edge-bottom)
@@ -144,8 +144,7 @@ p {
   opacity: var(--tile-opacity);
   pointer-events: none;
 }
-.day.selected::before,
-.day--today::before {
+.day.selected::before {
   --line-color: #fff;
 }
 .day--no-top::before {
@@ -181,11 +180,6 @@ p {
   --tile-opacity: 0.6;
 }
 .day.selected:hover {
-  --tile-opacity: 1;
-}
-/* Today's tile is bright, in its full color, even when not selected */
-.day--today,
-.day--today:hover {
   --tile-opacity: 1;
 }
 /* Day size modifiers */
