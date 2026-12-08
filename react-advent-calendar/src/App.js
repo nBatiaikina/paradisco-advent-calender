@@ -108,7 +108,7 @@ function App() {
     { label: "Calls to Family", amount: 25 }, // sunday 6.12
     { label: "minutes of Cardio", amount: 700 }, // monday 7.12
     { label: "Squats", amount: 2500 }, // tuesday 8.12
-    { label: "Lunges", amount: 1111 }, // wednesday 9.12
+    { label: "Crunches", amount: 777 }, // wednesday 9.12
     { label: "minutes of Yoga / Stretching", amount: 200 }, // thursday 10.12
     { label: "minutes of Cleaning the Apartment", amount: 200 }, // friday 11.12
     { label: "trays of baked Christmas Cookies", amount: 24 }, // saturday 12.12
