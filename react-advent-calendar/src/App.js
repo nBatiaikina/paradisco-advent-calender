@@ -123,7 +123,7 @@ function App() {
     { label: "Push-ups", amount: 2000 }, // monday 21.12
     { label: "Squats", amount: 2000 }, // tuesday 22.12
     { label: "minutes of Yoga / Stretching", amount: 200 }, // wednesday 23.12
-    { label: "minutes of Plank", amount: 500 }, // thursday 24.12
+    { label: "minutes of Plank", amount: 127 }, // thursday 24.12
   ];
 
   return (
